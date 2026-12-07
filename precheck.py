@@ -170,109 +170,65 @@ def get_ranking_bg_slot(now_brt: datetime) -> str:
     return ""
 
 
-# Fallback embutido caso players_roster.json (base única compartilhada) esteja temporariamente inacessível (48 contas)
-FALLBACK_MONITORED_PROFILES: tuple[tuple[int, str], ...] = (
-    (79327, "Chacineiro"),
-    (1333418, "Charles Bronson (Smurf: Chacineiro)"),
-    (991764, "SaNgar [BR]"),
-    (1088455, "luiz_fmh"),
-    (735940, "Jimmy Duelista"),
-    (559962, "Gabe"),
-    (648514, "Halokoo"),
-    (35952, "Sauronzinho"),
-    (900358, "Margheriti"),
-    (691, "Vítor"),
-    (5768, "The Dog"),
-    (13450, "7 DIVISAO PHANTOM"),
-    (944488, "gbytes™"),
-    (21206, "hjax"),
-    (1114404, "Vikitor"),
-    (366826, "Lem22"),
-    (1282592, "SapoBoi_BR"),
-    (639157, "Itaperuna"),
-    (110078, "Bineto"),
-    (1143262, "Mazzaroppee"),
-    (55693, "Alface aka BinhoBiceps"),
-    (337051, "Maiti"),
-    (1022333, "gaules"),
-    (32922, "Showtaro"),
-    (153969, "Cunha"),
-    (557890, "gabe44arg (Smurf: Gabe)"),
-    (26910, "nigo_BR ᵀᴹ"),
-    (6557, "Dragoness"),
-    (1226910, "Lupus Alba"),
-    (1005730, "arc"),
-    (1423426, "geladeira velha (Smurf: arc)"),
-    (1487738, "Državljan H (Smurf: arc)"),
-    (1482961, "Vog (Smurf: arc)"),
-    (917917, "arc (Smurf: arc)"),
-    (1160699, "Bubebolos (Smurf: arc)"),
-    (918241, "Faint (Smurf: arc)"),
-    (31145, "vonMises"),
-    (58737, "INFIEL"),
-    (431802, "Conflict.BR"),
-    (59864, "Lion Heart"),
-    (84821, "TJBR"),
-    (99722, "MonteiroBR"),
-    (31061, "ACB"),
-    (737235, "meuqsaco"),
-    (1097608, "Winter Animal"),
-    (975688, "Kefbr"),
-    (1390350, "TearsInTheRain (Smurf: Chacineiro)"),
-    (1119784, "Tracker"),
+# Fallback embutido caso players_roster.json (base única compartilhada) esteja temporariamente inacessível (48 contas).
+# Fonte única de verdade `(profile_id, steam_id64, alias)` para manter FALLBACK_MONITORED_PROFILES e FALLBACK_STEAM_ID_TO_PID sempre alinhados.
+_FALLBACK_ROSTER: tuple[tuple[int, str, str], ...] = (
+    (79327, "76561197963172584", "Chacineiro"),
+    (1333418, "76561198698969876", "Charles Bronson (Smurf: Chacineiro)"),
+    (991764, "76561198115923932", "SaNgar [BR]"),
+    (1088455, "76561198108568598", "luiz_fmh"),
+    (735940, "76561198034510845", "Jimmy Duelista"),
+    (559962, "76561198062871244", "Gabe"),
+    (648514, "76561198372757032", "Halokoo"),
+    (35952, "76561198121484554", "Sauronzinho"),
+    (900358, "76561198070545853", "Margheriti"),
+    (691, "76561198001604015", "Vítor"),
+    (5768, "76561198205052385", "The Dog"),
+    (13450, "76561198284234077", "7 DIVISAO PHANTOM"),
+    (944488, "76561198063124280", "gbytes™"),
+    (21206, "76561198061434984", "hjax"),
+    (1114404, "76561198024118058", "Vikitor"),
+    (366826, "76561198014985380", "Lem22"),
+    (1282592, "76561198028644178", "SapoBoi_BR"),
+    (639157, "76561197979883434", "Itaperuna"),
+    (110078, "76561198024839791", "Bineto"),
+    (1143262, "76561198105073246", "Mazzaroppee"),
+    (55693, "76561197996817129", "Alface aka BinhoBiceps"),
+    (337051, "76561197981615184", "Maiti"),
+    (1022333, "76561198264285149", "gaules"),
+    (32922, "76561197986271242", "Showtaro"),
+    (153969, "76561198005412401", "Cunha"),
+    (557890, "76561199538846112", "gabe44arg (Smurf: Gabe)"),
+    (26910, "76561197963741792", "nigo_BR ᵀᴹ"),
+    (6557, "76561198135142137", "Dragoness"),
+    (1226910, "76561198140782132", "Lupus Alba"),
+    (1005730, "76561199791811246", "arc"),
+    (1423426, "76561199482388323", "geladeira velha (Smurf: arc)"),
+    (1487738, "76561198602236177", "Državljan H (Smurf: arc)"),
+    (1482961, "76561199886227102", "Vog (Smurf: arc)"),
+    (917917, "76561198287157768", "arc (Smurf: arc)"),
+    (1160699, "76561199814547622", "Bubebolos (Smurf: arc)"),
+    (918241, "76561199794093952", "Faint (Smurf: arc)"),
+    (31145, "76561197985268629", "vonMises"),
+    (58737, "76561197993922195", "INFIEL"),
+    (431802, "76561198000099422", "Conflict.BR"),
+    (59864, "76561198123446420", "Lion Heart"),
+    (84821, "76561198076576055", "TJBR"),
+    (99722, "76561198021071716", "MonteiroBR"),
+    (31061, "76561198009056438", "ACB"),
+    (737235, "76561198026394732", "meuqsaco"),
+    (1097608, "76561199498421192", "Winter Animal"),
+    (975688, "76561197994245218", "Kefbr"),
+    (1390350, "76561198089278659", "TearsInTheRain (Smurf: Chacineiro)"),
+    (1119784, "76561198000067932", "Tracker"),
+)
+
+FALLBACK_MONITORED_PROFILES: tuple[tuple[int, str], ...] = tuple(
+    (pid, alias) for pid, _sid, alias in _FALLBACK_ROSTER
 )
 
 # Mapa fallback SteamID64 -> profile_id (permite consumir `last_steam_fast_sig[0]` do Radar sem usar chave Steam)
-FALLBACK_STEAM_ID_TO_PID: dict[str, int] = {
-    "76561197963172584": 79327,    # Chacineiro
-    "76561198698969876": 1333418,  # Charles Bronson (Smurf: Chacineiro)
-    "76561198115923932": 991764,   # SaNgar [BR]
-    "76561198108568598": 1088455,  # luiz_fmh
-    "76561198034510845": 735940,   # Jimmy Duelista
-    "76561198062871244": 559962,   # Gabe
-    "76561198372757032": 648514,   # Halokoo
-    "76561198121484554": 35952,    # Sauronzinho
-    "76561198070545853": 900358,   # Margheriti
-    "76561198001604015": 691,      # Vítor
-    "76561198205052385": 5768,     # The Dog
-    "76561198284234077": 13450,    # 7 DIVISAO PHANTOM
-    "76561198063124280": 944488,   # gbytes™
-    "76561198061434984": 21206,    # hjax
-    "76561198024118058": 1114404,  # Vikitor
-    "76561198014985380": 366826,   # Lem22
-    "76561198028644178": 1282592,  # SapoBoi_BR
-    "76561197979883434": 639157,   # Itaperuna
-    "76561198024839791": 110078,   # Bineto
-    "76561198105073246": 1143262,  # Mazzaroppee
-    "76561197996817129": 55693,    # Alface aka BinhoBiceps
-    "76561197981615184": 337051,   # Maiti
-    "76561198264285149": 1022333,  # gaules
-    "76561197986271242": 32922,    # Showtaro
-    "76561198005412401": 153969,   # Cunha
-    "76561199538846112": 557890,   # gabe44arg (Smurf: Gabe)
-    "76561197963741792": 26910,    # nigo_BR ᵀᴹ
-    "76561198135142137": 6557,     # Dragoness
-    "76561198140782132": 1226910,  # Lupus Alba
-    "76561199791811246": 1005730,  # arc
-    "76561199482388323": 1423426,  # geladeira velha (Smurf: arc)
-    "76561198602236177": 1487738,  # Državljan H (Smurf: arc)
-    "76561199886227102": 1482961,  # Vog (Smurf: arc)
-    "76561198287157768": 917917,   # arc (Smurf: arc)
-    "76561199814547622": 1160699,  # Bubebolos (Smurf: arc)
-    "76561199794093952": 918241,   # Faint (Smurf: arc)
-    "76561197985268629": 31145,    # vonMises
-    "76561197993922195": 58737,    # INFIEL
-    "76561198000099422": 431802,   # Conflict.BR
-    "76561198123446420": 59864,    # Lion Heart
-    "76561198076576055": 84821,    # TJBR
-    "76561198021071716": 99722,    # MonteiroBR
-    "76561198009056438": 31061,    # ACB
-    "76561198026394732": 737235,   # meuqsaco
-    "76561199498421192": 1097608,  # Winter Animal
-    "76561197994245218": 975688,   # Kefbr
-    "76561198089278659": 1390350,  # TearsInTheRain (Smurf: Chacineiro)
-    "76561198000067932": 1119784,  # Tracker
-}
+FALLBACK_STEAM_ID_TO_PID: dict[str, int] = {sid: pid for pid, sid, _alias in _FALLBACK_ROSTER}
 
 # Contas secundárias mescladas preservadas quando a conta principal está no players_roster.json remoto (vazio: todas independentes)
 LOCAL_MERGED_ACCOUNT_FALLBACKS: tuple[tuple[int, str, str, int], ...] = ()
@@ -292,6 +248,17 @@ _KA_POOL_LOCK = threading.Lock()
 _KA_IDLE_CONNS: dict[tuple[str, int], list[tuple[http.client.HTTPSConnection, float]]] = {}
 
 
+def _safe_close(*objs: Any) -> None:
+    """Fecha conexões/respostas HTTP silenciosamente sem mascarar erros do chamador."""
+    for obj in objs:
+        if obj is None:
+            continue
+        try:
+            obj.close()
+        except Exception:
+            pass
+
+
 def close_keepalive_pool() -> None:
     """Fecha e descarta todas as conexões HTTPS ociosas do pool Keep-Alive (evita sockets pendurados entre ciclos)."""
     with _KA_POOL_LOCK:
@@ -299,10 +266,7 @@ def close_keepalive_pool() -> None:
         _KA_IDLE_CONNS.clear()
     for items in buckets:
         for conn, _ in items:
-            try:
-                conn.close()
-            except Exception:
-                pass
+            _safe_close(conn)
 
 
 def _clear_http_caches() -> None:
@@ -335,10 +299,7 @@ def _acquire_keepalive_conn(
             if bucket is not None and not bucket:
                 _KA_IDLE_CONNS.pop(key, None)
         for old in stale:
-            try:
-                old.close()
-            except Exception:
-                pass
+            _safe_close(old)
         if chosen is not None:
             try:
                 chosen.timeout = timeout
@@ -352,10 +313,7 @@ def _acquire_keepalive_conn(
 
 def _release_keepalive_conn(key: tuple[str, int], conn: http.client.HTTPSConnection) -> None:
     if getattr(conn, "sock", None) is None:
-        try:
-            conn.close()
-        except Exception:
-            pass
+        _safe_close(conn)
         return
     overflow = False
     with _KA_POOL_LOCK:
@@ -365,10 +323,7 @@ def _release_keepalive_conn(key: tuple[str, int], conn: http.client.HTTPSConnect
         else:
             overflow = True
     if overflow:
-        try:
-            conn.close()
-        except Exception:
-            pass
+        _safe_close(conn)
 
 
 class _PooledHTTPSResponse:
@@ -428,14 +383,7 @@ class _PooledHTTPSResponse:
         if reusable:
             _release_keepalive_conn(self._pool_key, self._conn)
         else:
-            try:
-                self._resp.close()
-            except Exception:
-                pass
-            try:
-                self._conn.close()
-            except Exception:
-                pass
+            _safe_close(self._resp, self._conn)
 
     def __enter__(self) -> _PooledHTTPSResponse:
         return self
@@ -447,10 +395,7 @@ class _PooledHTTPSResponse:
     def __del__(self) -> None:
         if not self._closed:
             self._keep_alive = False
-            try:
-                self.close()
-            except Exception:
-                pass
+            _safe_close(self)
 
 
 class _KeepAliveHTTPSHandler(urllib.request.HTTPSHandler):
@@ -497,18 +442,12 @@ class _KeepAliveHTTPSHandler(urllib.request.HTTPSHandler):
             ) as exc:
                 if not reused:
                     raise
-                try:
-                    conn.close()
-                except Exception:
-                    pass
+                _safe_close(conn)
                 conn = http.client.HTTPSConnection(host, port, timeout=timeout, context=self._ssl_context)
                 conn.request(method, target, body=body, headers=req_headers)
                 resp = conn.getresponse()
         except Exception as exc:
-            try:
-                conn.close()
-            except Exception:
-                pass
+            _safe_close(conn)
             raise urllib.error.URLError(exc) from exc
 
         if resp.status not in (200, 204):
@@ -519,14 +458,7 @@ class _KeepAliveHTTPSHandler(urllib.request.HTTPSHandler):
             hdrs = resp.headers
             status_code = int(resp.status)
             reason = str(resp.reason or "")
-            try:
-                resp.close()
-            except Exception:
-                pass
-            try:
-                conn.close()
-            except Exception:
-                pass
+            _safe_close(resp, conn)
             wrapped = urllib.response.addinfourl(io.BytesIO(err_bytes), hdrs, full_url, code=status_code)
             wrapped.msg = reason  # type: ignore[attr-defined]
             return wrapped
@@ -906,28 +838,31 @@ def refresh_monitored_profiles(url: str = SHARED_ROSTER_URL) -> bool:
     return True
 
 
-def _fetch_personal_stat_chunk(chunk: list[int]) -> dict[int, int]:
-    """Consulta um lote (até 10 contas) em `getPersonalStat` com 1 retry automático."""
-    target_set = set(chunk)
-    encoded_ids = urllib.parse.quote("[" + ",".join(str(p) for p in chunk) + "]")
-    url = f"{BASE_URL}/getPersonalStat?title=coh3&profile_ids={encoded_ids}"
+def _fetch_relic_json(url: str, *, timeout: int = 12, retry_sleep: float = 0.5) -> dict[str, Any] | None:
+    """Consulta endpoint HTTPS público da Relic com validação de URL, limite de payload e 1 retry automático."""
     _validate_outbound_https(url, RELIC_HOST, path_prefix="/community/leaderboard/")
-
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json",
         "Accept-Encoding": "gzip",
     }
-    data: dict[str, Any] | None = None
     for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers=headers, method="GET")
-            with _get_opener().open(req, timeout=12) as resp:
-                data = _read_bounded_json(resp)
-            break
+            with _get_opener().open(req, timeout=timeout) as resp:
+                return _read_bounded_json(resp)
         except Exception:
             if attempt == 0:
-                time.sleep(0.5)
+                time.sleep(retry_sleep)
+    return None
+
+
+def _fetch_personal_stat_chunk(chunk: list[int]) -> dict[int, int]:
+    """Consulta um lote (até 10 contas) em `getPersonalStat` com 1 retry automático."""
+    target_set = set(chunk)
+    encoded_ids = urllib.parse.quote("[" + ",".join(str(p) for p in chunk) + "]")
+    url = f"{BASE_URL}/getPersonalStat?title=coh3&profile_ids={encoded_ids}"
+    data = _fetch_relic_json(url, timeout=12, retry_sleep=0.5)
     if data is None:
         return {}
 
@@ -986,43 +921,40 @@ def fetch_latest_player_marker(profile_id: int) -> tuple[int, int, int, bool, in
         return pid, 0, 0, False, 0, 0
     qs = urllib.parse.urlencode({"title": "coh3", "profile_id": str(pid)})
     url = f"{BASE_URL}/getRecentMatchHistoryByProfileId?{qs}"
-    _validate_outbound_https(url, RELIC_HOST, path_prefix="/community/leaderboard/")
+    data = _fetch_relic_json(url, timeout=12, retry_sleep=0.8)
+    if data is None:
+        return pid, 0, 0, False, 0, 0
 
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "application/json",
-        "Accept-Encoding": "gzip",
-    }
-    for attempt in range(2):
-        req = urllib.request.Request(url, headers=headers, method="GET")
-        try:
-            with _get_opener().open(req, timeout=12) as resp:
-                data = _read_bounded_json(resp)
-            stats = data.get("matchHistoryStats") or []
-            max_mid = 0
-            max_ct = 0
-            max_auto_mid = 0
-            max_auto_ct = 0
-            for item in stats:
-                if not isinstance(item, dict):
-                    continue
-                mid = int(item.get("id", 0) or 0)
-                ct = int(item.get("completiontime", 0) or 0)
-                mt_id = int(item.get("matchtype_id", 0) or 0)
-                if mid > max_mid:
-                    max_mid = mid
-                if ct > max_ct:
-                    max_ct = ct
-                if mt_id in BG_ELIGIBLE_TYPE_IDS:
-                    if mid > max_auto_mid:
-                        max_auto_mid = mid
-                    if ct > max_auto_ct:
-                        max_auto_ct = ct
-            return pid, max_mid, max_ct, True, max_auto_mid, max_auto_ct
-        except Exception:
-            if attempt == 0:
-                time.sleep(0.8)
-    return pid, 0, 0, False, 0, 0
+    try:
+        stats = data.get("matchHistoryStats") or []
+        if not isinstance(stats, list):
+            return pid, 0, 0, False, 0, 0
+        max_mid = 0
+        max_ct = 0
+        max_auto_mid = 0
+        max_auto_ct = 0
+        for item in stats:
+            if not isinstance(item, dict):
+                continue
+            mid = int(item.get("id", 0) or 0)
+            ct = int(item.get("completiontime", 0) or 0)
+            raw_mt = item.get("matchtype_id")
+            if raw_mt is None or isinstance(raw_mt, bool) or raw_mt == "":
+                mt_id = -1
+            else:
+                mt_id = int(raw_mt)
+            if mid > max_mid:
+                max_mid = mid
+            if ct > max_ct:
+                max_ct = ct
+            if mt_id in BG_ELIGIBLE_TYPE_IDS:
+                if mid > max_auto_mid:
+                    max_auto_mid = mid
+                if ct > max_auto_ct:
+                    max_auto_ct = ct
+        return pid, max_mid, max_ct, True, max_auto_mid, max_auto_ct
+    except (TypeError, ValueError):
+        return pid, 0, 0, False, 0, 0
 
 
 def dispatch_private_tracker(
@@ -1063,7 +995,7 @@ def dispatch_private_tracker(
             clean_inputs[k] = val
         payload_obj["inputs"] = clean_inputs
 
-    body = json.dumps(payload_obj).encode("utf-8")
+    body = json.dumps(payload_obj, allow_nan=False).encode("utf-8")
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/vnd.github+json",
@@ -1691,6 +1623,10 @@ def evaluate_precheck(
     return should_dispatch, dispatched_ok, reason_str, meta
 
 
+def _env_str(name: str, default: str) -> str:
+    return os.environ.get(name, default).strip() or default
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="CoH3 BR Smart Pre-Check Scheduler")
     parser.add_argument("--loop-cycles", type=int, default=1, help="Quantidade de ciclos por sessao (1..24)")
@@ -1764,23 +1700,17 @@ def main() -> int:
 
     dispatch_token = os.environ.get("TRACKER_DISPATCH_TOKEN", "").strip()
     ranking_token = os.environ.get("RANKING_DISPATCH_TOKEN", "").strip()
-    target_owner = os.environ.get("TARGET_OWNER", "nigosky").strip() or "nigosky"
-    target_repo = os.environ.get("TARGET_REPO", "coh3-br-tracker").strip() or "coh3-br-tracker"
-    target_workflow = os.environ.get("TARGET_WORKFLOW", "coh3_monitor.yml").strip() or "coh3_monitor.yml"
-    target_ref = os.environ.get("TARGET_REF", "main").strip() or "main"
+    target_owner = _env_str("TARGET_OWNER", "nigosky")
+    target_repo = _env_str("TARGET_REPO", "coh3-br-tracker")
+    target_workflow = _env_str("TARGET_WORKFLOW", "coh3_monitor.yml")
+    target_ref = _env_str("TARGET_REF", "main")
 
-    ranking_owner = os.environ.get("RANKING_TARGET_OWNER", RANKING_TARGET_OWNER).strip() or RANKING_TARGET_OWNER
-    ranking_repo = os.environ.get("RANKING_TARGET_REPO", RANKING_TARGET_REPO).strip() or RANKING_TARGET_REPO
-    ranking_ref = os.environ.get("RANKING_TARGET_REF", RANKING_TARGET_REF).strip() or RANKING_TARGET_REF
-    ranking_daily_workflow = (
-        os.environ.get("RANKING_DAILY_WORKFLOW", RANKING_DAILY_WORKFLOW).strip() or RANKING_DAILY_WORKFLOW
-    )
-    ranking_unified_workflow = (
-        os.environ.get("RANKING_UNIFIED_WORKFLOW", RANKING_UNIFIED_WORKFLOW).strip() or RANKING_UNIFIED_WORKFLOW
-    )
-    ranking_bg_workflow = (
-        os.environ.get("RANKING_BG_WORKFLOW", RANKING_BG_WORKFLOW).strip() or RANKING_BG_WORKFLOW
-    )
+    ranking_owner = _env_str("RANKING_TARGET_OWNER", RANKING_TARGET_OWNER)
+    ranking_repo = _env_str("RANKING_TARGET_REPO", RANKING_TARGET_REPO)
+    ranking_ref = _env_str("RANKING_TARGET_REF", RANKING_TARGET_REF)
+    ranking_daily_workflow = _env_str("RANKING_DAILY_WORKFLOW", RANKING_DAILY_WORKFLOW)
+    ranking_unified_workflow = _env_str("RANKING_UNIFIED_WORKFLOW", RANKING_UNIFIED_WORKFLOW)
+    ranking_bg_workflow = _env_str("RANKING_BG_WORKFLOW", RANKING_BG_WORKFLOW)
 
     if not args.dry_run and not dispatch_token:
         print(

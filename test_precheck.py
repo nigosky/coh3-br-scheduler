@@ -353,11 +353,12 @@ class TestSchedulerSharedRoster(unittest.TestCase):
         precheck.MONITORED_PROFILES = ((79327, "Chacineiro"),)
         precheck.MONITORED_PID_SET = frozenset({79327})
 
-        # 1) fetch_latest_player_marker deve capturar Custom (mt=0) e ignorar Co-Op (mt=5)
+        # 1) fetch_latest_player_marker deve capturar Custom (mt=0) e ignorar Co-Op (mt=5) e matchtype_id ausente/None
         fake_history = {
             "matchHistoryStats": [
                 {"id": 92719373, "completiontime": now_ts - 60, "matchtype_id": 0},
                 {"id": 92719999, "completiontime": now_ts - 30, "matchtype_id": 5},
+                {"id": 92719998, "completiontime": now_ts - 20, "matchtype_id": None},
             ]
         }
 
@@ -997,6 +998,15 @@ class TestSchedulerSharedRoster(unittest.TestCase):
         self.assertNotIn("TRACKER_DISPATCH_TOKEN", wd_text)
         self.assertNotIn("RANKING_DISPATCH_TOKEN", wd_text)
         self.assertIn("SCHEDULER_AUTO_RELAY_ENABLED", wd_text)
+        self.assertIn("/cancel", wd_text)
+
+        ci_text = (repo_root / ".github" / "workflows" / "ci_tests.yml").read_text(encoding="utf-8")
+        self.assertIn("persist-credentials: false", ci_text)
+
+        # Valida rejeicao de float NaN/Inf em inputs de dispatch_private_tracker
+        for bad_float in (float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                precheck.dispatch_private_tracker("tok_valid", inputs={"val": bad_float})
 
     def test_security_hardening_proxy_ast_url_alias_and_outputs(self) -> None:
         import urllib.request
