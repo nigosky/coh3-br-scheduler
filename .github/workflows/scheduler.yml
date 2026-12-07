@@ -287,9 +287,19 @@ jobs:
             exit 1
           fi
 
-          # Dupla checagem anti-duplicidade: inclui pending/requested para nao empilhar nem cancelar sessao ja na fila
+          # Dupla checagem anti-duplicidade: inclui pending/requested para nao empilhar sessao ja na fila,
+          # mas ignora runs zumbis presos na fila ha >=90 min (5400s, acima do timeout de 70 min da sessao).
+          NOW_EPOCH="$(date -u +%s)"
           PENDING_COUNT="$(gh api 'repos/nigosky/coh3-br-scheduler/actions/workflows/scheduler.yml/runs?per_page=10' \
-            --jq '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested") and (.id != '"${GITHUB_RUN_ID}"'))] | length')"
+            | jq -r --argjson self_id "${GITHUB_RUN_ID}" --argjson now "${NOW_EPOCH}" '
+              [.workflow_runs[] | select(
+                (.id != $self_id) and (
+                  .status == "in_progress" or (
+                    (.status == "queued" or .status == "waiting" or .status == "pending" or .status == "requested")
+                    and (($now - ((.created_at | fromdateiso8601?) // $now)) < 5400)
+                  )
+                )
+              )] | length')"
 
           if [ "${PENDING_COUNT:-0}" -gt 0 ]; then
             echo "Ja existe ${PENDING_COUNT} sessao pendente/em andamento; evitando disparo duplicado."
