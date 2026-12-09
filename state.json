@@ -1,13 +1,13 @@
 {
-  "last_checked_ts": 1796787140,
-  "last_dispatch_ts": 1796787140,
-  "last_full_stat_audit_ts": 1796747339,
+  "last_checked_ts": 1796816393,
+  "last_dispatch_ts": 1796816393,
+  "last_full_stat_audit_ts": 1796810378,
   "last_ranking_bg_slot": "2026-W49",
-  "last_ranking_daily_date": "2026-12-08",
+  "last_ranking_daily_date": "2026-12-09",
   "last_ranking_slot": "2026-12-09-00",
   "last_weekly_summary_iso_week": "2026-W50",
-  "pending_bg_followup_due_ts": 1796788640,
-  "pending_bg_followup_match_id": 94263083,
+  "pending_bg_followup_due_ts": 1796817893,
+  "pending_bg_followup_match_id": 94287657,
   "pending_bg_followup_wave": 2,
   "players": {
     "1005730": {
@@ -16,9 +16,9 @@
       "max_stat_lmd": 1796769383
     },
     "1022333": {
-      "max_completion_time": 1796464735,
-      "max_match_id": 93903288,
-      "max_stat_lmd": 1796464735
+      "max_completion_time": 1796815860,
+      "max_match_id": 94287657,
+      "max_stat_lmd": 1796815860
     },
     "1088455": {
       "max_completion_time": 1796780455,
@@ -61,9 +61,9 @@
       "max_stat_lmd": 1796692197
     },
     "1282592": {
-      "max_completion_time": 1796785612,
-      "max_match_id": 94262302,
-      "max_stat_lmd": 1796785612
+      "max_completion_time": 1796793800,
+      "max_match_id": 94267298,
+      "max_stat_lmd": 1796793800
     },
     "1333418": {
       "max_completion_time": 1796766097,
@@ -196,9 +196,9 @@
       "max_stat_lmd": 1794173117
     },
     "735940": {
-      "max_completion_time": 1796779330,
-      "max_match_id": 94258586,
-      "max_stat_lmd": 1796779330
+      "max_completion_time": 1796789774,
+      "max_match_id": 94265052,
+      "max_stat_lmd": 1796789774
     },
     "737235": {
       "max_completion_time": 1783802508,
@@ -252,13 +252,8 @@
     }
   },
   "radar_coh3_pids": [
-    6557,
-    26910,
-    55693,
-    735940,
-    900358,
-    1282592
+    1022333
   ],
-  "radar_last_sync_ts": 1796785034,
+  "radar_last_sync_ts": 1796815572,
   "schema_version": 2
 }
