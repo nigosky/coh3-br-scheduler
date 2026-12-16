@@ -1,29 +1,29 @@
 {
-  "last_checked_ts": 1797419144,
-  "last_dispatch_ts": 1797414921,
-  "last_full_stat_audit_ts": 1797414021,
+  "last_checked_ts": 1797463769,
+  "last_dispatch_ts": 1797463769,
+  "last_full_stat_audit_ts": 1797448403,
   "last_ranking_bg_slot": "2026-W50",
   "last_ranking_daily_date": "2026-12-16",
   "last_ranking_slot": "2026-12-16-00",
   "last_weekly_summary_iso_week": "2026-W51",
-  "pending_bg_followup_due_ts": 0,
-  "pending_bg_followup_match_id": 0,
-  "pending_bg_followup_wave": 0,
+  "pending_bg_followup_due_ts": 1797464009,
+  "pending_bg_followup_match_id": 94966001,
+  "pending_bg_followup_wave": 1,
   "players": {
     "1005730": {
-      "max_completion_time": 1797388208,
-      "max_match_id": 94892063,
-      "max_stat_lmd": 1797388208
+      "max_completion_time": 1797455350,
+      "max_match_id": 94959614,
+      "max_stat_lmd": 1797455350
     },
     "1022333": {
-      "max_completion_time": 1797260427,
-      "max_match_id": 94775113,
-      "max_stat_lmd": 1797260427
+      "max_completion_time": 1797454513,
+      "max_match_id": 94958435,
+      "max_stat_lmd": 1797454513
     },
     "1088455": {
-      "max_completion_time": 1797386115,
-      "max_match_id": 94891282,
-      "max_stat_lmd": 1797386115
+      "max_completion_time": 1797463672,
+      "max_match_id": 94965911,
+      "max_stat_lmd": 1797463673
     },
     "1097608": {
       "max_completion_time": 1797141304,
@@ -61,14 +61,14 @@
       "max_stat_lmd": 1797380743
     },
     "1282592": {
-      "max_completion_time": 1797163532,
-      "max_match_id": 94669102,
-      "max_stat_lmd": 1797163532
+      "max_completion_time": 1797463664,
+      "max_match_id": 94966001,
+      "max_stat_lmd": 1797463664
     },
     "1333418": {
-      "max_completion_time": 1796845437,
-      "max_match_id": 94327530,
-      "max_stat_lmd": 1796845437
+      "max_completion_time": 1797436573,
+      "max_match_id": 94939931,
+      "max_stat_lmd": 1797436573
     },
     "13450": {
       "max_completion_time": 1797037582,
@@ -146,9 +146,9 @@
       "max_stat_lmd": 1788390907
     },
     "55693": {
-      "max_completion_time": 1797388208,
-      "max_match_id": 94892063,
-      "max_stat_lmd": 1797388208
+      "max_completion_time": 1797455233,
+      "max_match_id": 94959791,
+      "max_stat_lmd": 1797455233
     },
     "557890": {
       "max_completion_time": 1794083736,
@@ -186,9 +186,9 @@
       "max_stat_lmd": 1797194582
     },
     "6557": {
-      "max_completion_time": 1797391215,
-      "max_match_id": 94894107,
-      "max_stat_lmd": 1797391215
+      "max_completion_time": 1797462990,
+      "max_match_id": 94965173,
+      "max_stat_lmd": 1797462990
     },
     "691": {
       "max_completion_time": 1794173116,
@@ -196,9 +196,9 @@
       "max_stat_lmd": 1794173117
     },
     "735940": {
-      "max_completion_time": 1797390523,
-      "max_match_id": 94893976,
-      "max_stat_lmd": 1797390523
+      "max_completion_time": 1797459030,
+      "max_match_id": 94962616,
+      "max_stat_lmd": 1797459030
     },
     "737235": {
       "max_completion_time": 1783802508,
@@ -206,9 +206,9 @@
       "max_stat_lmd": 1783802508
     },
     "79327": {
-      "max_completion_time": 1797372717,
-      "max_match_id": 94882816,
-      "max_stat_lmd": 1797372717
+      "max_completion_time": 1797458442,
+      "max_match_id": 94961823,
+      "max_stat_lmd": 1797458442
     },
     "84821": {
       "max_completion_time": 1783991339,
@@ -241,9 +241,9 @@
       "max_stat_lmd": 1778461734
     },
     "991764": {
-      "max_completion_time": 1797383861,
-      "max_match_id": 94889673,
-      "max_stat_lmd": 1797383861
+      "max_completion_time": 1797450492,
+      "max_match_id": 94955023,
+      "max_stat_lmd": 1797450492
     },
     "99722": {
       "max_completion_time": 1779742217,
@@ -252,10 +252,10 @@
     }
   },
   "radar_coh3_pids": [
-    6557,
-    55693,
-    79327
+    79327,
+    1088455,
+    1282592
   ],
-  "radar_last_sync_ts": 1797359388,
+  "radar_last_sync_ts": 1797461186,
   "schema_version": 2
 }
